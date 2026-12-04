@@ -22,7 +22,7 @@ public class Forecasts : ControllerBase
     [HttpGet("log")]
     public IActionResult LogForecasts()
     {
-        foreach (var forecast in _forecasts)
+        foreach (var forecast in _forecasts ?? [])
         {
             System.Diagnostics.Debug.WriteLine($"Date: {forecast.Date}, TemperatureC: {forecast.TemperatureC}, Summary: {forecast.Summary}");
         }
